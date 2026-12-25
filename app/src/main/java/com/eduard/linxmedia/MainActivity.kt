@@ -374,5 +374,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (isFullscreen) {
+            btnFull.performClick()
+        } else {
+            super.onBackPressed()
+        }
+    }
+
     override fun onDestroy() { super.onDestroy(); scope.cancel(); player.release() }
 }
